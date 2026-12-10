@@ -1,0 +1,529 @@
+TEST123<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kòb Admin">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0B0B10">
+<meta name="robots" content="noindex, nofollow">
+<title>kòb. admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#C4122F; --brand2:#8E0C22; --accent:#FF4D5E;
+  --ink:#F7F7FA; --muted:rgba(247,247,250,.62); --faint:rgba(247,247,250,.38);
+  --glass:rgba(255,255,255,.07); --glass2:rgba(255,255,255,.11); --line:rgba(255,255,255,.12);
+  --green:#3DDC97; --amber:#FFB547; --danger:#FF5C6C;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:"DM Sans",system-ui,-apple-system,sans-serif;color:var(--ink);background:#0B0B10;
+  -webkit-font-smoothing:antialiased;font-size:14px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;
+  background:
+    radial-gradient(40% 45% at 12% 8%, rgba(196,18,47,.55), transparent 70%),
+    radial-gradient(35% 40% at 92% 18%, rgba(255,77,94,.28), transparent 70%),
+    radial-gradient(45% 50% at 70% 100%, rgba(70,40,160,.30), transparent 70%),
+    #0B0B10;}
+button,input,select{font:inherit;color:inherit}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;
+  backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 20px 50px -20px rgba(0,0,0,.5)}
+.logo{font-weight:700;font-size:26px;letter-spacing:-.02em}.logo b{color:var(--accent)}
+/* login */
+#login{min-height:100%;display:grid;place-items:center;padding:24px}
+#login .card{width:min(400px,100%);padding:34px}
+#login h1{font-size:28px;margin:22px 0 6px;letter-spacing:-.02em}
+#login p{color:var(--muted);margin-bottom:22px}
+.field{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.25);border:1px solid var(--line);
+  border-radius:14px;padding:0 14px;height:50px;transition:border-color .2s var(--ease)}
+.field:focus-within{border-color:rgba(255,255,255,.4)}
+.field input{flex:1;background:none;border:0;outline:0;height:100%;font-size:16px}
+.field span{color:var(--muted)}
+.btn{height:46px;padding:0 20px;border-radius:999px;border:0;cursor:pointer;font-weight:600;
+  background:var(--brand);color:#fff;transition:transform .16s var(--ease),opacity .2s,background .2s}
+.btn:active{transform:scale(.97)} .btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:var(--glass2);border:1px solid var(--line)}
+.btn.small{height:34px;padding:0 14px;font-size:13px}
+.btn.danger{background:rgba(255,92,108,.16);color:var(--danger);border:1px solid rgba(255,92,108,.3)}
+.btn.ok{background:rgba(61,220,151,.15);color:var(--green);border:1px solid rgba(61,220,151,.3)}
+.err{color:var(--danger);font-weight:600;min-height:20px;margin-top:12px;font-size:13px}
+/* shell */
+#app{display:none;min-height:100%;grid-template-columns:232px 1fr;gap:18px;padding:18px}
+nav{position:sticky;top:18px;height:calc(100vh - 36px);padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+nav .logo{padding:0 10px 22px}
+nav a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:13px;color:var(--muted);
+  text-decoration:none;font-weight:500;cursor:pointer;transition:background .2s var(--ease),color .2s}
+nav a:hover{background:rgba(255,255,255,.05);color:var(--ink)}
+nav a.on{background:var(--glass2);color:var(--ink)}
+nav a svg{width:18px;height:18px;flex:none}
+nav .me{margin-top:auto;padding:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+nav .me button{margin-top:8px;background:none;border:0;color:var(--accent);cursor:pointer;padding:0;font-weight:600}
+main{min-width:0;padding:6px 6px 40px}
+header{display:flex;align-items:center;justify-content:space-between;margin:6px 4px 18px;gap:12px;flex-wrap:wrap}
+header h2{font-size:28px;letter-spacing:-.02em}
+header .sub{color:var(--muted);margin-top:2px}
+.view{display:none;animation:in .28s var(--ease)} .view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.stat{padding:20px}
+.stat .k{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:6px}
+.stat .v{font-size:28px;font-weight:700;letter-spacing:-.02em;margin-top:8px;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:14px;color:var(--muted);font-weight:500;margin-left:4px}
+.stat .h{color:var(--faint);font-size:12px;margin-top:6px}
+.stat.hero{background:linear-gradient(140deg,rgba(196,18,47,.55),rgba(142,12,34,.35));border-color:rgba(255,120,130,.25)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.panel{padding:20px;margin-top:14px}
+.panel h3{font-size:16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar i{display:block;width:100%;max-width:46px;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,var(--accent),var(--brand));
+  min-height:3px;transition:height .5s var(--ease)}
+.bar span{font-size:11.5px;color:var(--muted)} .bar b{font-size:11.5px;font-weight:600}
+.check{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:14px;margin-top:14px;font-weight:600}
+.check.good{background:rgba(61,220,151,.1);color:var(--green)} .check.bad{background:rgba(255,92,108,.12);color:var(--danger)}
+/* tables */
+.toolbar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.toolbar .field{height:42px;flex:1;min-width:200px}
+.toolbar select{height:42px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line);padding:0 12px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;color:var(--faint);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:0 12px 10px}
+td{padding:12px;border-top:1px solid var(--line);vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr{transition:background .15s} tbody tr:hover{background:rgba(255,255,255,.03)}
+.who b{display:block;font-weight:600} .who span{color:var(--muted);font-size:12.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--glass2)}
+.pill.green{background:rgba(61,220,151,.13);color:var(--green)} .pill.amber{background:rgba(255,181,71,.14);color:var(--amber)}
+.pill.red{background:rgba(255,92,108,.14);color:var(--danger)} .pill.brand{background:rgba(255,77,94,.16);color:#FF8A95}
+.actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.scroll{overflow-x:auto}
+td select{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:5px 8px}
+.in{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;outline:0}
+.in:focus{border-color:rgba(255,255,255,.4)}
+.plus{color:var(--green)} .minus{color:var(--ink)}
+/* modal */
+#modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(5,5,10,.55);backdrop-filter:blur(6px);z-index:20;padding:20px}
+#modal.on{display:grid;animation:fade .2s var(--ease)}
+#modal .card{width:min(460px,100%);padding:26px;animation:pop .24s var(--ease)}
+@keyframes fade{from{opacity:0}} @keyframes pop{from{opacity:0;transform:scale(.96)}}
+#modal h3{font-size:20px;margin-bottom:6px} #modal p{color:var(--muted);margin-bottom:16px}
+#modal label{display:block;color:var(--muted);font-size:12.5px;margin:12px 0 6px}
+#modal .row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:14px;
+  background:rgba(20,20,28,.85);border:1px solid var(--line);backdrop-filter:blur(20px);transition:all .3s var(--ease);z-index:30;font-weight:600}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.note{color:var(--muted);font-size:13px;line-height:1.5}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:14px} @media(max-width:1000px){.two{grid-template-columns:1fr}}
+@media(max-width:820px){#app{grid-template-columns:1fr} nav{position:static;height:auto;flex-direction:row;flex-wrap:wrap} nav .me{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ sign in ============ -->
+<section id="login">
+  <div class="card glass">
+    <div class="logo">kòb<b>.</b> <span style="font-weight:500;color:var(--muted);font-size:15px">admin</span></div>
+    <form id="loginForm">
+      <h1>Sign in</h1>
+      <p>Kòb admin only.</p>
+      <div class="field" style="margin-bottom:10px"><input id="email" type="email" placeholder="Email" autocomplete="username" required></div>
+      <div class="field"><input id="password" type="password" placeholder="Password" autocomplete="current-password" required></div>
+      <button class="btn" id="loginBtn" type="submit" style="width:100%;margin-top:14px">Sign in</button>
+    </form>
+    <div class="err" id="loginErr"></div>
+  </div>
+</section>
+
+<!-- ============ app ============ -->
+<div id="app">
+  <nav class="glass">
+    <div class="logo">kòb<b>.</b> <span style="font-weight:500;color:var(--muted);font-size:14px">admin</span></div>
+    <a data-v="overview" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Overview</a>
+    <a data-v="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 4.9"/></svg>People</a>
+    <a data-v="agents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10h16l-1.5-5h-13z"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Agents</a>
+    <a data-v="transfers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h14l-3-3"/><path d="M20 16H6l3 3"/></svg>Transfers</a>
+    <a data-v="commissions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.5-1-1.6-1.6-2.8-1.6-1.6 0-2.8.9-2.8 2.1 0 2.9 5.6 1.6 5.6 4.5 0 1.3-1.3 2.2-2.8 2.2-1.3 0-2.4-.6-2.9-1.6M12 6v1.6m0 8.8V18"/></svg>Commissions</a>
+    <a data-v="fees"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Fees &amp; rules</a>
+    <a data-v="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>Test money</a>
+    <div class="me"><div id="meLine">Admin</div><button id="signOut">Sign out</button></div>
+  </nav>
+
+  <main>
+    <!-- overview -->
+    <section class="view on" id="v-overview">
+      <header><div><h2>Overview</h2><div class="sub" id="ovDate"></div></div><button class="btn ghost small" data-refresh>Refresh</button></header>
+      <div class="grid">
+        <div class="stat glass hero"><div class="k">Should be in Kòb's bank</div><div class="v" id="o-bank">—</div><div class="h">Cash agents paid for float</div></div>
+        <div class="stat glass"><div class="k"><span class="dot" style="background:#FF8A95"></span>Customers hold</div><div class="v" id="o-cust">—</div></div>
+        <div class="stat glass"><div class="k"><span class="dot" style="background:var(--amber)"></span>Agent float</div><div class="v" id="o-float">—</div></div>
+        <div class="stat glass"><div class="k"><span class="dot" style="background:var(--green)"></span>Kòb earnings</div><div class="v" id="o-earn">—</div><div class="h" id="o-pend"></div></div>
+      </div>
+      <div id="o-check"></div>
+      <div class="two">
+        <div class="panel glass"><h3>Last 7 days <span class="note" id="o-weektotal"></span></h3><div class="bars" id="o-bars"></div></div>
+        <div class="panel glass"><h3>Today</h3>
+          <div class="grid" style="grid-template-columns:1fr 1fr">
+            <div><div class="note">Transactions</div><div class="stat" style="padding:6px 0"><div class="v" id="o-tc">—</div></div></div>
+            <div><div class="note">Moved</div><div class="stat" style="padding:6px 0"><div class="v" id="o-tv">—</div></div></div>
+            <div><div class="note">Fees collected</div><div class="stat" style="padding:6px 0"><div class="v" id="o-tf">—</div></div></div>
+            <div><div class="note">People · Agents · Frozen</div><div class="stat" style="padding:6px 0"><div class="v" id="o-ppl">—</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- people -->
+    <section class="view" id="v-people">
+      <header><div><h2>People</h2><div class="sub">Search, freeze, raise limits, make someone an agent.</div></div></header>
+      <div class="panel glass" style="margin-top:0">
+        <div class="toolbar"><div class="field"><input id="pq" placeholder="Name, @kòbtag or phone"></div></div>
+        <div class="scroll"><table><thead><tr><th>Person</th><th>Phone</th><th>Role</th><th>Level</th><th class="num">Balance</th><th>Joined</th><th></th></tr></thead><tbody id="pt"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- agents -->
+    <section class="view" id="v-agents">
+      <header><div><h2>Agents</h2><div class="sub">Give float after an agent pays you. Buy it back when they bring you Kòb.</div></div>
+        <button class="btn small" id="newAgent">+ New agent</button></header>
+      <div class="panel glass" style="margin-top:0"><div class="scroll"><table><thead><tr><th>Agent</th><th>Location</th><th>Status</th><th class="num">Float</th><th class="num">Commission due</th><th class="num">Today</th><th></th></tr></thead><tbody id="at"></tbody></table></div></div>
+    </section>
+
+    <!-- transfers -->
+    <section class="view" id="v-transfers">
+      <header><div><h2>Transfers</h2><div class="sub">Every movement of money. Nothing here can be edited or deleted.</div></div></header>
+      <div class="panel glass" style="margin-top:0">
+        <div class="toolbar"><div class="field"><input id="tq" placeholder="@kòbtag or note"></div>
+          <select id="tk"><option value="">All kinds</option><option value="p2p">Send</option><option value="cash_in">Deposit</option><option value="cash_out">Cash-out</option><option value="fee">Fee</option><option value="commission">Commission</option><option value="float_buy">Float sold to agent</option><option value="float_sell">Float bought back</option><option value="test_credit">Test money</option></select></div>
+        <div class="scroll"><table><thead><tr><th>When</th><th>Kind</th><th>From</th><th>To</th><th>Note</th><th class="num">Amount</th></tr></thead><tbody id="tt"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- commissions -->
+    <section class="view" id="v-commissions">
+      <header><div><h2>Commissions</h2><div class="sub">Paid weekly from Kòb's earnings into each agent's Kòb account.</div></div>
+        <button class="btn small" id="payBtn">Pay ready commissions</button></header>
+      <div class="panel glass" style="margin-top:0"><div class="scroll"><table><thead><tr><th>Agent</th><th class="num">Cash-outs</th><th class="num">Deposits</th><th class="num">Small cash-out bonus</th><th class="num">Ready now</th><th class="num">Held (deposits &lt; 7 days)</th><th class="num">Paid so far</th></tr></thead><tbody id="ct"></tbody></table></div>
+        <p class="note" style="margin-top:14px">Deposit commission waits 7 days. If that customer sent the money back to the same agent in that time, the commission is cancelled automatically.</p></div>
+    </section>
+
+    <!-- fees -->
+    <section class="view" id="v-fees">
+      <header><div><h2>Fees &amp; rules</h2><div class="sub">Changes apply to the next cash-out. No app update needed.</div></div><button class="btn small" id="saveFees">Save changes</button></header>
+      <div class="two">
+        <div class="panel glass" style="margin-top:0"><h3>Cash-out fee <span class="note">based on the customer's total taken out today</span></h3>
+          <table><thead><tr><th>From (HTG)</th><th>To (HTG)</th><th>Customer pays</th><th class="num">Agent gets</th><th class="num">Kòb keeps</th><th></th></tr></thead><tbody id="ft"></tbody></table>
+          <button class="btn ghost small" id="addTier" style="margin-top:12px">+ Add a row</button></div>
+        <div class="panel glass" style="margin-top:0"><h3>Rules</h3><div id="st"></div></div>
+      </div>
+    </section>
+
+    <!-- test money -->
+    <section class="view" id="v-test">
+      <header><div><h2>Test money</h2><div class="sub">For testing only. It has nothing behind it and must be gone before launch.</div></div></header>
+      <div class="panel glass" style="margin-top:0;max-width:520px">
+        <label class="note">Who</label><div class="field" style="margin:6px 0 12px"><span>@</span><input id="tmh" placeholder="kòbtag"></div>
+        <label class="note">Amount</label><div class="field" style="margin:6px 0 14px"><input id="tma" inputmode="decimal" placeholder="1000"><span>HTG</span></div>
+        <button class="btn" id="tmBtn">Add test money</button>
+        <p class="note" style="margin-top:14px">Test money given so far: <b id="tmTotal">—</b></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="modal"><div class="card glass" id="modalCard"></div></div>
+<div id="toast"></div>
+
+<script>
+// ------------------------------------------------------------------ connection
+const SB = 'https://bllafvazcvonrvjrbkeq.supabase.co';
+const KEY = 'sb_publishable_Lr1EjNQtD_y0tbD4kM1Eiw_D2mmQkc0';
+const store = {
+  get(k){ try{ return localStorage.getItem('kobadmin.'+k) }catch(e){ return null } },
+  set(k,v){ try{ v==null ? localStorage.removeItem('kobadmin.'+k) : localStorage.setItem('kobadmin.'+k,v) }catch(e){} }
+};
+const MESSAGES = {
+  NOT_ALLOWED:'This account is not an admin.', NOT_ENOUGH:'Not enough money in that account.',
+  REFERENCE_REQUIRED:'Add a reference (receipt or deposit number).', NOT_AGENT:'That person is not an agent.',
+  RECIPIENT_NOT_FOUND:'No one with that @kòbtag.', OFFLINE:'No connection. Check your internet.',
+  BAD_CODE:'That code is wrong or expired.', AMOUNT_INVALID:'Enter an amount.'
+};
+const msg = e => MESSAGES[e?.code] || e?.code || 'Something went wrong.';
+
+async function call(path, {method='POST', body, auth=true, retry=true}={}) {
+  const h = {apikey: KEY, 'Content-Type':'application/json'};
+  if (auth) { if (!store.get('access')) await refresh(); h.Authorization = 'Bearer '+store.get('access'); }
+  let r;
+  try { r = await fetch(SB+'/'+path, {method, headers:h, body: body ? JSON.stringify(body) : undefined}); }
+  catch(e){ throw {code:'OFFLINE'}; }
+  const text = await r.text(); let json = null; try { json = text ? JSON.parse(text) : null } catch(e){}
+  if (auth && retry && r.status === 401) { await refresh(); return call(path, {method, body, auth, retry:false}); }
+  if (!r.ok) { const c = json?.message || json?.msg || json?.error_code || ('HTTP_'+r.status); throw {code:c}; }
+  return json;
+}
+function saveSession(j){ if(!j?.access_token) throw {code:'BAD_CODE'}; store.set('access', j.access_token); store.set('refresh', j.refresh_token); }
+async function refresh(){
+  const rt = store.get('refresh'); if (!rt) throw {code:'SIGNED_OUT'};
+  try { saveSession(await call('auth/v1/token?grant_type=refresh_token', {body:{refresh_token:rt}, auth:false, retry:false})); }
+  catch(e){ signOut(); throw {code:'SIGNED_OUT'}; }
+}
+const rpc = (fn, args={}) => call('rest/v1/rpc/'+fn, {body:args});
+
+// ------------------------------------------------------------------ helpers
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+const htg = n => fmt(n)+'<small>HTG</small>';
+const tel = p => p ? '+509 '+String(p).replace(/^509/,'').replace(/(\d{2})(\d{2})(\d{4})/,'$1 $2 $3') : '—';
+const when = s => { const d = new Date(s); return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' · '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); };
+let toastT; function toast(t, bad){ const el=$('#toast'); el.textContent=t; el.style.color = bad ? 'var(--danger)' : ''; el.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('on'),2600); }
+function modal(html){ $('#modalCard').innerHTML = html; $('#modal').classList.add('on'); const f=$('#modalCard input'); if(f) setTimeout(()=>f.focus(),50); }
+function closeModal(){ $('#modal').classList.remove('on'); }
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+function busy(btn, on){ btn.disabled = on; }
+
+// ------------------------------------------------------------------ sign in
+const emailIn = $('#email'), passIn = $('#password');
+$('#loginForm').onsubmit = async (ev) => {
+  ev.preventDefault();
+  $('#loginErr').textContent = '';
+  busy($('#loginBtn'), true);
+  try {
+    saveSession(await call('auth/v1/token?grant_type=password',
+      {body:{email: emailIn.value.trim(), password: passIn.value}, auth:false}));
+    await rpc('admin_overview');   // proves this account is an admin
+    store.set('who', emailIn.value.trim()); passIn.value = ''; start();
+  } catch(e){
+    if (e.code === 'NOT_ALLOWED') { signOut(true); $('#loginErr').textContent = MESSAGES.NOT_ALLOWED; }
+    else if (e.code === 'OFFLINE') $('#loginErr').textContent = MESSAGES.OFFLINE;
+    else $('#loginErr').textContent = 'Wrong email or password.';
+    passIn.value = '';
+  }
+  busy($('#loginBtn'), false);
+};
+function signOut(keepScreen){
+  const t = store.get('access');
+  if (t) fetch(SB+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t}}).catch(()=>{});
+  store.set('access',null); store.set('refresh',null);
+  if (!keepScreen) location.reload();
+}
+$('#signOut').onclick = () => signOut();
+
+// ------------------------------------------------------------------ navigation
+const loaders = {};
+let current = 'overview';
+document.querySelectorAll('nav a').forEach(a => a.onclick = () => go(a.dataset.v));
+function go(v){
+  current = v;
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+  document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-'+v));
+  location.hash = v; loaders[v]?.();
+}
+document.querySelectorAll('[data-refresh]').forEach(b => b.onclick = () => loaders[current]?.());
+async function guard(fn){ try { await fn(); } catch(e){ if (e.code==='SIGNED_OUT'||e.code==='NOT_ALLOWED') return signOut(); toast(msg(e), true); } }
+
+// ------------------------------------------------------------------ overview
+loaders.overview = () => guard(async () => {
+  const o = await rpc('admin_overview');
+  $('#ovDate').textContent = new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}) + ' · times in your computer\'s zone, days counted in Haiti time';
+  $('#o-bank').innerHTML = htg(o.should_be_in_bank); $('#o-cust').innerHTML = htg(o.customer_money);
+  $('#o-float').innerHTML = htg(o.agent_float); $('#o-earn').innerHTML = htg(o.kob_earnings);
+  $('#o-pend').textContent = fmt(o.pending_commissions)+' HTG of commissions waiting to be paid';
+  $('#o-tc').textContent = fmt(o.today_count); $('#o-tv').innerHTML = htg(o.today_volume);
+  $('#o-tf').innerHTML = htg(o.today_fees); $('#o-ppl').textContent = `${o.people} · ${o.agents} · ${o.frozen}`;
+  // books: everything in Kòb accounts must equal the cash behind it (+ test money)
+  const held = +o.customer_money + +o.agent_float + +o.kob_earnings, backed = +o.should_be_in_bank + +o.test_money;
+  const ok = Math.abs(held - backed) < 0.01;
+  $('#o-check').innerHTML = `<div class="check ${ok?'good':'bad'} glass">${ok ? '✓ The books balance' : '⚠ The books do not balance'} —
+    customers + agents + Kòb earnings = ${fmt(held)} HTG; bank + test money = ${fmt(backed)} HTG
+    ${+o.test_money > 0 ? `<span class="pill amber" style="margin-left:auto">${fmt(o.test_money)} HTG is test money</span>` : ''}</div>`;
+  const week = o.week || [], max = Math.max(1, ...week.map(d => +d.volume));
+  $('#o-bars').innerHTML = week.map(d => `<div class="bar" title="${d.count} transactions"><b>${+d.volume ? fmt(d.volume) : ''}</b>
+    <i style="height:${Math.max(2, (+d.volume/max)*100)}%"></i><span>${new Date(d.day+'T12:00').toLocaleDateString('en-US',{weekday:'short'})}</span></div>`).join('');
+  $('#o-weektotal').textContent = fmt(week.reduce((s,d)=>s + +d.volume,0)) + ' HTG moved';
+});
+
+// ------------------------------------------------------------------ people
+let pTimer; $('#pq').oninput = () => { clearTimeout(pTimer); pTimer = setTimeout(loaders.people, 250); };
+loaders.people = () => guard(async () => {
+  const rows = await rpc('admin_people', {p_query: $('#pq').value.trim(), p_limit: 200});
+  window._people = rows;
+  $('#pt').innerHTML = rows.length ? rows.map(p => `<tr>
+    <td class="who"><b>${esc(p.name)||'—'}</b><span>@${esc(p.handle)}</span></td>
+    <td>${esc(tel(p.phone))}</td>
+    <td><span class="pill ${p.role==='admin'?'brand':p.is_agent?'amber':''}">${p.role==='admin'?'Admin':p.is_agent?'Agent':'Customer'}</span>
+        ${p.frozen?'<span class="pill red">Frozen</span>':''}</td>
+    <td><select data-level="${p.id}">${[0,1,2].map(l=>`<option value="${l}" ${l==p.kyc_level?'selected':''}>Level ${l}</option>`).join('')}</select></td>
+    <td class="num">${fmt(p.balance)} HTG</td>
+    <td>${new Date(p.created_at).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</td>
+    <td><div class="actions">
+      ${p.role!=='admin' ? `<button class="btn small ${p.frozen?'ok':'danger'}" data-freeze="${p.id}" data-on="${!p.frozen}">${p.frozen?'Unfreeze':'Freeze'}</button>` : ''}
+      ${!p.is_agent && p.role!=='admin' ? `<button class="btn ghost small" data-mkagent="${p.id}">Make agent</button>` : ''}
+    </div></td></tr>`).join('') : `<tr><td colspan="7" class="empty">No one found.</td></tr>`;
+});
+$('#pt').addEventListener('change', e => { const id = e.target.dataset.level; if (!id) return;
+  guard(async () => { await rpc('admin_set_level', {p_id:id, p_level:+e.target.value}); toast('Level updated'); }); });
+$('#pt').addEventListener('click', e => {
+  const f = e.target.closest('[data-freeze]'), m = e.target.closest('[data-mkagent]');
+  if (f) { const on = f.dataset.on === 'true', p = _people.find(x=>x.id===f.dataset.freeze);
+    modal(`<h3>${on?'Freeze':'Unfreeze'} @${esc(p.handle)}?</h3><p>${on?'They won\'t be able to send, receive or cash out until you unfreeze them.':'They can use Kòb again.'}</p>
+      <div class="row"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn ${on?'danger':''}" id="go">${on?'Freeze':'Unfreeze'}</button></div>`);
+    $('#go').onclick = () => guard(async () => { await rpc('admin_set_frozen',{p_id:p.id,p_frozen:on}); closeModal(); toast(on?'Frozen':'Unfrozen'); loaders.people(); }); }
+  if (m) agentForm(_people.find(x=>x.id===m.dataset.mkagent));
+});
+
+// ------------------------------------------------------------------ agents
+function agentForm(p, a){
+  modal(`<h3>${a?'Edit agent':'Make @'+esc(p.handle)+' an agent'}</h3><p>${a?'':'They\'ll be able to take deposits and pay out cash. They start with 0 float.'}</p>
+    <label>Shop name</label><input class="in" id="an" value="${esc(a?.name||'')}" placeholder="Boutik Anita">
+    <label>Address / area</label><input class="in" id="aa" value="${esc(a?.address||'')}" placeholder="Rue Grégoire, Pétion-Ville">
+    <label>Hours</label><input class="in" id="ah" value="${esc(a?.hours||'')}" placeholder="Lendi–Samdi, 8è–7è">
+    <div style="display:flex;gap:10px"><div style="flex:1"><label>Latitude</label><input class="in" id="alat" value="${a?.lat??''}" placeholder="18.5125"></div>
+      <div style="flex:1"><label>Longitude</label><input class="in" id="alng" value="${a?.lng??''}" placeholder="-72.2853"></div></div>
+    ${a?`<label><input type="checkbox" id="aact" ${a.active?'checked':''}> Active (shows in the app)</label>`:''}
+    <p class="note" style="margin-top:10px">Tip: in Google Maps, right-click the shop and click the numbers to copy them.</p>
+    <div class="row"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" id="go">Save</button></div>`);
+  $('#go').onclick = () => guard(async () => {
+    const name = $('#an').value.trim(); if (!name) return toast('Add the shop name', true);
+    const num = v => v.trim()==='' ? null : Number(v);
+    await rpc('admin_save_agent', {p_id: a?.id || p.id, p_name:name, p_address:$('#aa').value.trim(), p_hours:$('#ah').value.trim(),
+      p_lat:num($('#alat').value), p_lng:num($('#alng').value), p_active: a ? $('#aact').checked : true});
+    closeModal(); toast('Agent saved'); go('agents');
+  });
+}
+$('#newAgent').onclick = () => { go('people'); toast('Find the person, then tap “Make agent”'); };
+loaders.agents = () => guard(async () => {
+  const rows = await rpc('admin_agents'); window._agents = rows;
+  $('#at').innerHTML = rows.length ? rows.map(a => `<tr>
+    <td class="who"><b>${esc(a.name)}</b><span>@${esc(a.handle)} · ${esc(tel(a.phone))}</span></td>
+    <td class="note">${esc(a.address)||'—'}<br>${esc(a.hours)}</td>
+    <td>${!a.active?'<span class="pill red">Hidden</span>':a.has_cash?'<span class="pill green">Has cash</span>':'<span class="pill amber">Low cash</span>'}</td>
+    <td class="num"><b>${fmt(a.float_balance)}</b> HTG</td>
+    <td class="num">${fmt(a.pending_commission)} HTG</td>
+    <td class="num">${a.today_count}</td>
+    <td><div class="actions"><button class="btn small" data-float="${a.id}" data-dir="buy">Give float</button>
+      <button class="btn ghost small" data-float="${a.id}" data-dir="sell">Buy back</button>
+      <button class="btn ghost small" data-edit="${a.id}">Edit</button></div></td></tr>`).join('')
+    : `<tr><td colspan="7" class="empty">No agents yet. Go to People, find the shop owner and tap “Make agent”.</td></tr>`;
+});
+$('#at').addEventListener('click', e => {
+  const f = e.target.closest('[data-float]'), ed = e.target.closest('[data-edit]');
+  if (ed) agentForm(null, _agents.find(a=>a.id===ed.dataset.edit));
+  if (!f) return;
+  const a = _agents.find(x=>x.id===f.dataset.float), buy = f.dataset.dir === 'buy';
+  modal(`<h3>${buy?'Give float to':'Buy back float from'} ${esc(a.name)}</h3>
+    <p>${buy?'Only do this after their payment is in Kòb\'s bank or in your hand.':'You give them cash; their Kòb goes back to Kòb.'} They have <b>${fmt(a.float_balance)} HTG</b> now.</p>
+    <label>Amount (HTG)</label><input class="in" id="fa" inputmode="decimal" placeholder="50000">
+    <label>Reference — receipt or bank deposit number</label><input class="in" id="fr" placeholder="${buy?'Depo BNC #48213':'Kach remèt 10/12'}">
+    <div class="row"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" id="go">${buy?'Give float':'Buy back'}</button></div>`);
+  $('#go').onclick = () => {
+    const amt = Number($('#fa').value.replace(/[, ]/g,'')), ref = $('#fr').value.trim();
+    if (!(amt>0)) return toast('Enter an amount', true); if (!ref) return toast('Add a reference', true);
+    modal(`<h3>Confirm</h3><p>${buy?'Give':'Buy back'} <b>${fmt(amt)} HTG</b> ${buy?'to':'from'} <b>${esc(a.name)}</b>?<br>Reference: ${esc(ref)}<br><br>This is recorded forever and can't be deleted.</p>
+      <div class="row"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" id="go2">Yes, ${buy?'give':'buy back'} ${fmt(amt)} HTG</button></div>`);
+    $('#go2').onclick = () => guard(async () => { busy($('#go2'),true);
+      await rpc('admin_float', {p_agent:a.id, p_amount:amt, p_direction:buy?'buy':'sell', p_reference:ref});
+      closeModal(); toast(buy?'Float given':'Float bought back'); loaders.agents(); });
+  };
+});
+
+// ------------------------------------------------------------------ transfers
+const KIND = {p2p:'Send', cash_in:'Deposit', cash_out:'Cash-out', fee:'Fee', commission:'Commission',
+  float_buy:'Float to agent', float_sell:'Float bought back', test_credit:'Test money'};
+const KINDPILL = {cash_in:'green', cash_out:'amber', fee:'brand', commission:'green', test_credit:'amber', float_buy:'', float_sell:''};
+let tTimer; $('#tq').oninput = () => { clearTimeout(tTimer); tTimer = setTimeout(loaders.transfers, 250); }; $('#tk').onchange = () => loaders.transfers();
+const sysName = n => ({'System Reserve':'Kòb bank','System Fees':'Kòb earnings','System Test Mint':'Test money'}[n] || n);
+loaders.transfers = () => guard(async () => {
+  const rows = await rpc('admin_transfers', {p_kind:$('#tk').value, p_query:$('#tq').value.trim(), p_limit:300});
+  $('#tt').innerHTML = rows.length ? rows.map(t => `<tr><td class="note">${when(t.created_at)}</td>
+    <td><span class="pill ${KINDPILL[t.kind]??''}">${KIND[t.kind]||t.kind}</span></td>
+    <td class="who"><b>${esc(sysName(t.from_name))}</b>${t.from_handle?`<span>@${esc(t.from_handle)}</span>`:''}</td>
+    <td class="who"><b>${esc(sysName(t.to_name))}</b>${t.to_handle?`<span>@${esc(t.to_handle)}</span>`:''}</td>
+    <td class="note">${esc(t.note)}</td><td class="num"><b>${fmt(t.amount)}</b> HTG</td></tr>`).join('')
+    : `<tr><td colspan="6" class="empty">Nothing yet.</td></tr>`;
+});
+
+// ------------------------------------------------------------------ commissions
+loaders.commissions = () => guard(async () => {
+  const rows = await rpc('admin_commissions');
+  const ready = rows.reduce((s,r)=>s + +r.ready, 0);
+  $('#payBtn').textContent = ready > 0 ? `Pay ${fmt(ready)} HTG now` : 'Nothing ready to pay'; $('#payBtn').disabled = !(ready > 0);
+  $('#ct').innerHTML = rows.length ? rows.map(r => `<tr><td><b>${esc(r.agent_name)}</b></td><td class="num">${fmt(r.cash_out)}</td>
+    <td class="num">${fmt(r.cash_in)}</td><td class="num">${fmt(r.bonus)}</td><td class="num"><b>${fmt(r.ready)}</b></td>
+    <td class="num note">${fmt(r.held)}</td><td class="num">${fmt(r.paid_total)}</td></tr>`).join('')
+    : `<tr><td colspan="7" class="empty">No agents yet.</td></tr>`;
+});
+$('#payBtn').onclick = () => {
+  modal(`<h3>Pay commissions?</h3><p>${$('#payBtn').textContent.replace('Pay','Pays')} from Kòb's earnings into the agents' Kòb accounts. Deposit commissions that were sent back are cancelled first.</p>
+    <div class="row"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" id="go">Pay now</button></div>`);
+  $('#go').onclick = () => guard(async () => { busy($('#go'),true); const r = await rpc('admin_pay_commissions'); closeModal();
+    toast(`Paid ${fmt(r.paid)} HTG to ${r.agents} agent${r.agents==1?'':'s'}${r.voided?` · ${r.voided} cancelled`:''}`); loaders.commissions(); });
+};
+
+// ------------------------------------------------------------------ fees & rules
+const RULES = {
+  agent_share:{label:'Agent\'s share of each cash-out fee', unit:'%', pct:true},
+  deposit_commission_rate:{label:'Agent commission on deposits', unit:'%', pct:true},
+  small_cashout_bonus:{label:'Agent bonus for a free cash-out (once per customer per day)', unit:'HTG'},
+  min_cash_out:{label:'Smallest cash-out', unit:'HTG'},
+  pair_daily_max:{label:'Most cash-outs per customer with the same agent per day', unit:'times'},
+  deposit_holdback_days:{label:'Days a deposit must stay before its commission is paid', unit:'days'}
+};
+let share = .6;
+function tierRow(t){ return `<tr><td><input class="in" data-k="min" value="${t.min}"></td><td><input class="in" data-k="max" value="${t.max >= 999999999 ? '' : t.max}" placeholder="and up"></td>
+  <td><input class="in" data-k="fee" value="${t.fee}"></td><td class="num note" data-agent></td><td class="num note" data-kob></td>
+  <td><button class="btn ghost small" data-del>✕</button></td></tr>`; }
+function splitPreview(){ document.querySelectorAll('#ft tr').forEach(r => { const f = +r.querySelector('[data-k=fee]').value || 0;
+  r.querySelector('[data-agent]').textContent = fmt(f*share); r.querySelector('[data-kob]').textContent = fmt(f - f*share); }); }
+loaders.fees = () => guard(async () => {
+  const f = await rpc('admin_get_fees');
+  share = +(f.settings.find(s=>s.key==='agent_share')?.value ?? .6);
+  $('#ft').innerHTML = (f.tiers||[]).map(tierRow).join(''); splitPreview();
+  $('#st').innerHTML = f.settings.filter(s=>RULES[s.key]).map(s => { const r = RULES[s.key]; const v = r.pct ? +(s.value*100).toFixed(3) : +s.value;
+    return `<label class="note" style="display:block;margin:12px 0 6px">${r.label}</label>
+      <div class="field" style="height:44px"><input data-rule="${s.key}" value="${v}"><span>${r.unit}</span></div>`; }).join('');
+});
+$('#ft').addEventListener('input', splitPreview);
+$('#ft').addEventListener('click', e => { if (e.target.closest('[data-del]')) { e.target.closest('tr').remove(); } });
+$('#addTier').onclick = () => { $('#ft').insertAdjacentHTML('beforeend', tierRow({min:'',max:'',fee:''})); };
+$('#st').addEventListener('input', e => { if (e.target.dataset.rule==='agent_share') { share = (+e.target.value||0)/100; splitPreview(); } });
+$('#saveFees').onclick = () => guard(async () => {
+  const tiers = [...document.querySelectorAll('#ft tr')].map(r => {
+    const g = k => r.querySelector(`[data-k=${k}]`).value.replace(/[, ]/g,'');
+    return {min:+g('min'), max: g('max')==='' ? 999999999 : +g('max'), fee:+g('fee')}; })
+    .filter(t => !isNaN(t.min) && !isNaN(t.max) && !isNaN(t.fee)).sort((a,b)=>a.min-b.min);
+  for (let i=0;i<tiers.length;i++){ if (tiers[i].max < tiers[i].min) return toast('A row ends before it starts', true);
+    if (i && tiers[i].min <= tiers[i-1].max) return toast('Two rows overlap — check the amounts', true); }
+  if (!tiers.length || tiers[0].min > 0) return toast('The first row must start at 0', true);
+  const settings = {}; document.querySelectorAll('[data-rule]').forEach(i => { const r = RULES[i.dataset.rule];
+    settings[i.dataset.rule] = r.pct ? (+i.value)/100 : +i.value; });
+  if (settings.agent_share < 0 || settings.agent_share > 1) return toast('Agent share must be 0–100%', true);
+  await rpc('admin_set_fees', {p_tiers:tiers, p_settings:settings}); toast('Saved — applies to the next cash-out'); loaders.fees();
+});
+
+// ------------------------------------------------------------------ test money
+loaders.test = () => guard(async () => { const o = await rpc('admin_overview'); $('#tmTotal').textContent = fmt(o.test_money)+' HTG'; });
+$('#tmBtn').onclick = () => guard(async () => {
+  const h = $('#tmh').value.trim().replace(/^@/,''), a = Number($('#tma').value.replace(/[, ]/g,''));
+  if (!h || !(a>0)) return toast('Add the @kòbtag and an amount', true);
+  busy($('#tmBtn'),true);
+  try { await rpc('admin_test_credit', {p_handle:h, p_amount:a, p_note:'Kòb tès'}); toast(`Added ${fmt(a)} HTG test money to @${h}`); $('#tma').value=''; loaders.test(); }
+  finally { busy($('#tmBtn'),false); }
+});
+
+// ------------------------------------------------------------------ start
+async function start(){
+  $('#login').style.display='none'; $('#app').style.display='grid';
+  $('#meLine').textContent = store.get('who') ? 'Signed in · '+store.get('who') : 'Signed in';
+  const v = location.hash.slice(1); go(loaders[v] ? v : 'overview');
+}
+if (store.get('refresh')) start(); else emailIn.focus();
+</script>
+</body>
+</html>
